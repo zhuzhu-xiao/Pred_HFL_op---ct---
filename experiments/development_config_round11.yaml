@@ -1,0 +1,66 @@
+env:
+  n_users: 6
+  n_servers: 3
+  episode_steps: 64
+  area_size_m: 500.0
+  grid_side: 9
+  server_xy_m: [[90.0, 90.0], [410.0, 90.0], [250.0, 410.0]]
+  server_bandwidth_hz: [11000000.0, 12000000.0, 13000000.0]
+  server_cpu_hz: [7000000000.0, 7500000000.0, 8000000000.0]
+  local_cpu_hz: 800000000.0
+  tx_power_w: 0.5
+  noise_psd_w_hz: 4.0e-21
+  channel_gain_1m: 0.001
+  pathloss_exponent: 3.2
+  min_distance_m: 5.0
+  energy_coefficient: 1.0e-28
+  privacy_window: 10
+  privacy_total: 9.0
+  epsilon_max: 1.5
+  template_beta: [0.0, 0.8, 2.0]
+  service_scale_m: 180.0
+  adjacency_radius_m: 25.0
+  deadline_s: 6.0
+  d_max_bits: 7000000.0
+  c_ref_cycles_bit: 1200.0
+  t_ref_s: 6.0
+  e_ref_j: 1.0
+  delay_weight: 0.65
+  privacy_weight: 0.18
+  low_arrival_probability: 0.35
+  high_arrival_probability: 0.85
+  regime_switch_probability: 0.08
+  mobility_std_m: 22.0
+  resource_log_std: 0.12
+  server_capacity_multiplier: 1.0
+train:
+  # Longer common schedule: the previous Dual policy was still improving
+  # when annealing began at step 212,992.
+  total_steps: 524288
+  rollout_steps: 1024
+  # Corrected minibatches now visit every sample once per epoch, so four PPO
+  # epochs provide complete data reuse without the old repeated draws.
+  update_epochs: 4
+  minibatch_size: 256
+  gamma: 0.98
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  actor_lr: 0.0003
+  critic_lr: 0.0008
+  # Explore first, then reduce entropy while retaining a small final update
+  # rate so the plateau is learned rather than created by freezing weights.
+  entropy_coef: 0.012
+  entropy_final_coef: 0.002
+  discrete_entropy_multiplier: 0.5
+  lr_anneal: true
+  anneal_start_fraction: 0.65
+  anneal_end_fraction: 0.90
+  final_lr_fraction: 0.05
+  value_coef: 0.5
+  max_grad_norm: 0.7
+  dual_hidden: 96
+  single_hidden: 142
+  critic_hidden: 96
+  eval_episodes: 12
+  checkpoint_interval: 4096
+  device: cpu

@@ -1,0 +1,32 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Generated experiment artifacts and model weights
+experiments/results/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.log
+
+# Local browser/editor state
+.edge-headless-profile/
+.vscode/
+.idea/
+
+# Operating-system and temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.temp
+~$*
+

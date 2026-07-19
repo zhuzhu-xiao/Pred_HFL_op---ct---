@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="920" viewBox="0 0 1500 920">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fb; }
+      .title { font: 700 34px Arial, "Microsoft YaHei", sans-serif; fill: #162033; }
+      .subtitle { font: 400 18px Arial, "Microsoft YaHei", sans-serif; fill: #536073; }
+      .section-title { font: 700 21px Arial, "Microsoft YaHei", sans-serif; fill: #1f2a3d; }
+      .label { font: 700 18px Arial, "Microsoft YaHei", sans-serif; fill: #172033; }
+      .text { font: 400 16px Arial, "Microsoft YaHei", sans-serif; fill: #263246; }
+      .small { font: 400 14px Arial, "Microsoft YaHei", sans-serif; fill: #4d5b6f; }
+      .formula { font: 400 15px "Times New Roman", "Microsoft YaHei", serif; fill: #263246; }
+      .panel { fill: #ffffff; stroke: #ced7e4; stroke-width: 1.4; rx: 8; }
+      .privacy { fill: #eaf6f0; stroke: #7dbb9b; stroke-width: 1.4; rx: 8; }
+      .offload { fill: #eef4ff; stroke: #84a7de; stroke-width: 1.4; rx: 8; }
+      .agentD { fill: #fff6e8; stroke: #e2a34b; stroke-width: 1.6; rx: 8; }
+      .agentC { fill: #f4efff; stroke: #9a7bd8; stroke-width: 1.6; rx: 8; }
+      .mechanism { fill: #ecfbff; stroke: #67abc0; stroke-width: 1.4; rx: 8; }
+      .reward { fill: #fff0f0; stroke: #d58383; stroke-width: 1.4; rx: 8; }
+      .diag { fill: #f1f5f9; stroke: #97a6ba; stroke-width: 1.3; rx: 8; stroke-dasharray: 7 5; }
+      .arrow { stroke: #3b4659; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .arrow-soft { stroke: #6c7788; stroke-width: 1.8; fill: none; marker-end: url(#arrow-soft); stroke-dasharray: 6 5; }
+      .arrow-green { stroke: #43846d; stroke-width: 2.1; fill: none; marker-end: url(#arrow-green); }
+      .arrow-red { stroke: #b76262; stroke-width: 2; fill: none; marker-end: url(#arrow-red); }
+      .tag { fill: #ffffff; stroke: #c4ccd8; stroke-width: 1.1; rx: 12; }
+      .tagtext { font: 700 13px Arial, "Microsoft YaHei", sans-serif; fill: #4a5668; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b4659"/>
+    </marker>
+    <marker id="arrow-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6c7788"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#43846d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b76262"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1500" height="920"/>
+
+  <text class="title" x="72" y="62">滑动窗口轨迹隐私约束下的离散-连续双智能体卸载框架</text>
+  <text class="subtitle" x="72" y="95">模板—预算—公共位置—服务器—比例顺序生成；真实位置仅进入本地隐私机制与可信物理结算。</text>
+
+  <rect class="tag" x="74" y="124" width="162" height="30"/>
+  <text class="tagtext" x="92" y="144">离散动作：模板 + 服务器</text>
+  <rect class="tag" x="252" y="124" width="164" height="30"/>
+  <text class="tagtext" x="270" y="144">连续动作：预算 + 比例</text>
+  <rect class="tag" x="432" y="124" width="218" height="30"/>
+  <text class="tagtext" x="450" y="144">核心约束：滑动窗口轨迹预算</text>
+
+  <rect class="panel" x="72" y="185" width="230" height="125"/>
+  <text class="label" x="102" y="222">时隙 t 初始状态</text>
+  <text class="text" x="102" y="253">任务状态 J_i(t)</text>
+  <text class="text" x="102" y="279">预算历史 / 剩余预算</text>
+  <text class="text" x="102" y="305">服务器公开负载与资源</text>
+
+  <rect class="agentD" x="370" y="180" width="260" height="135"/>
+  <text class="section-title" x="402" y="216">离散智能体 第一次调用</text>
+  <text class="label" x="402" y="250">选择公共服务模板</text>
+  <text class="formula" x="402" y="282">k_i(t) in {neutral, balanced, focused}</text>
+  <text class="small" x="402" y="304">策略不读取当前真实位置</text>
+
+  <rect class="privacy" x="705" y="168" width="300" height="160"/>
+  <text class="section-title" x="737" y="204">公共严格正支持 q_k(z)</text>
+  <text class="text" x="737" y="238">所有真实输入共享固定输出网格</text>
+  <text class="formula" x="737" y="267">q_k(z) ∝ exp[-β_k d_srv(z)/s_q]</text>
+  <text class="small" x="737" y="296">仅依赖公开 MEC 拓扑</text>
+  <text class="small" x="737" y="318">避免有限支持的边界零概率问题</text>
+
+  <rect class="agentC" x="1080" y="180" width="268" height="135"/>
+  <text class="section-title" x="1112" y="216">连续智能体 第一次调用</text>
+  <text class="label" x="1112" y="250">输出隐私预算动作</text>
+  <text class="formula" x="1112" y="282">u_i^epsilon(t) in [0,1]</text>
+  <text class="small" x="1112" y="304">预算随后进入安全映射</text>
+
+  <path class="arrow" d="M302 248 H370"/>
+  <path class="arrow" d="M630 248 H705"/>
+  <path class="arrow" d="M1005 248 H1080"/>
+
+  <rect class="privacy" x="1080" y="382" width="268" height="135"/>
+  <text class="section-title" x="1112" y="418">滑动窗口预算投影</text>
+  <text class="formula" x="1112" y="451">epsilon_i(t)=min{u_i^epsilon·epsilon_max,</text>
+  <text class="formula" x="1112" y="475"> b_i^rem(t)}</text>
+  <text class="small" x="1112" y="503">保证不超过单时隙与窗口剩余预算</text>
+
+  <rect class="mechanism" x="710" y="382" width="290" height="135"/>
+  <text class="section-title" x="742" y="418">公共支持位置发布</text>
+  <text class="formula" x="742" y="451">z_i(t)~M_{k_i(t)}(·|Q(l_i),epsilon_i)</text>
+  <text class="text" x="742" y="482">单时隙纯度量差分隐私</text>
+  <text class="small" x="742" y="506">真实位置仅作为本地机制输入</text>
+
+  <rect class="offload" x="370" y="382" width="260" height="135"/>
+  <text class="section-title" x="402" y="418">隐私安全卸载状态</text>
+  <text class="text" x="402" y="451">公开位置到服务器的距离</text>
+  <text class="text" x="402" y="477">归一化带宽 / 算力</text>
+  <text class="text" x="402" y="503">上一时隙与当前临时负载</text>
+
+  <path class="arrow" d="M1214 315 V382"/>
+  <path class="arrow" d="M1080 450 H1000"/>
+  <path class="arrow" d="M710 450 H630"/>
+  <path class="arrow-soft" d="M855 328 V382"/>
+
+  <rect class="agentD" x="72" y="575" width="270" height="135"/>
+  <text class="section-title" x="104" y="611">离散智能体 第二次调用</text>
+  <text class="label" x="104" y="645">选择执行节点</text>
+  <text class="formula" x="104" y="677">a_i^d(t) in {0,1,...,M}</text>
+  <text class="small" x="104" y="699">0 为本地执行，m 为 MEC 服务器</text>
+
+  <rect class="agentC" x="430" y="575" width="270" height="135"/>
+  <text class="section-title" x="462" y="611">连续智能体 第二次调用</text>
+  <text class="label" x="462" y="645">输出卸载比例</text>
+  <text class="formula" x="462" y="677">u_i^alpha(t) in [0,1]</text>
+  <text class="small" x="462" y="699">若本地执行，则 alpha_i(t)=0</text>
+
+  <rect class="offload" x="790" y="575" width="250" height="135"/>
+  <text class="section-title" x="822" y="611">同步资源分配</text>
+  <text class="text" x="822" y="645">汇总服务器关联用户数</text>
+  <text class="text" x="822" y="671">等份分配带宽与 CPU</text>
+  <text class="text" x="822" y="697">收齐全部动作后统一结算</text>
+
+  <rect class="reward" x="1125" y="565" width="285" height="155"/>
+  <text class="section-title" x="1157" y="601">可信结算与训练反馈</text>
+  <text class="formula" x="1157" y="633">r(t)=-(1/N) sum_i A_i(t)[C_i^D(t)</text>
+  <text class="formula" x="1157" y="657">+ lambda_I I_i(t)/log|Z|]</text>
+  <text class="formula" x="1157" y="681">结算层用真实位置计算 T_i, E_i</text>
+  <text class="small" x="1157" y="710">双智能体使用统一回报分别更新</text>
+
+  <path class="arrow" d="M370 450 C245 450 207 505 207 575"/>
+  <path class="arrow" d="M342 642 H430"/>
+  <path class="arrow" d="M700 642 H790"/>
+  <path class="arrow" d="M1040 642 H1125"/>
+
+  <rect class="diag" x="84" y="775" width="450" height="90"/>
+  <text class="section-title" x="116" y="810">诊断指标</text>
+  <text class="text" x="116" y="842">log-ratio / 窗口预算 / QoS / 模板、预算与卸载决策</text>
+
+  <rect class="privacy" x="640" y="765" width="330" height="110"/>
+  <text class="section-title" x="672" y="800">滑动窗口轨迹预算</text>
+  <text class="formula" x="672" y="835">sum_{tau=t-l+1}^{t} epsilon_i(tau) &lt;= epsilon_bar_i</text>
+  <text class="small" x="672" y="858">当前预算消耗会影响未来可用预算</text>
+
+  <rect class="panel" x="1090" y="770" width="310" height="100"/>
+  <text class="section-title" x="1122" y="805">关键对照实验</text>
+  <text class="text" x="1122" y="837">Dual-Factor / Single-Joint PPO</text>
+  <text class="text" x="1122" y="861">Single-Factor / Fixed-Grid</text>
+
+  <path class="arrow-green" d="M1214 517 C1214 760 990 820 970 820"/>
+  <path class="arrow-green" d="M640 820 H534"/>
+  <path class="arrow-red" d="M1268 720 C1268 748 1268 752 1268 770"/>
+  <path class="arrow-soft" d="M805 765 C805 638 1025 555 1125 642"/>
+
+  <text class="small" x="74" y="900">执行链路：k_i(t) -> epsilon_i(t) -> z_i(t) -> a_i^d(t) -> alpha_i(t) -> synchronous allocation -> trusted settlement</text>
+</svg>
